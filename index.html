@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lottery Differences: Japan vs. USA</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+      .chart-container {
+        position: relative;
+        width: 100%;
+        max-width: 600px;
+        margin-left: auto;
+        margin-right: auto;
+        height: 300px;
+        max-height: 400px;
+      }
+      @media (min-width: 640px) {
+        .chart-container {
+          height: 350px;
+        }
+      }
+    </style>
+</head>
+<body class="bg-gray-100 font-sans leading-normal tracking-normal text-xl">
+
+    <header class="bg-white shadow-md">
+      <nav class="container mx-auto px-6 py-5">
+        <h1 class="text-4xl font-bold text-center text-gray-800">
+          Lottery Differences: <span class="text-blue-600">Japan</span> vs. <span class="text-red-600">USA</span>
+        </h1>
+      </nav>
+    </header>
+
+    <main class="container mx-auto p-4 md:p-8">
+
+      <section class="mb-10 text-center">
+        <p class="text-2xl text-gray-700 max-w-3xl mx-auto">
+          Here is a simple comparison of lottery culture in Japan and the United States.
+        </p>
+      </section>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+
+        <!-- Japan Column --><div class="space-y-6">
+          <h2 class="text-5xl font-bold text-center text-blue-600 mb-4">Japan (日本)</h2>
+
+          <div class="bg-white rounded-lg shadow-lg p-6">
+            <h3 class="text-3xl font-semibold text-gray-800 mb-3">Key Feature: Tax</h3>
+            <div class="flex items-center justify-center bg-blue-50 rounded-lg p-6">
+              <span class="text-8xl mr-4 text-blue-600">¥</span>
+              <span class="text-5xl font-bold text-blue-600">TAX-FREE</span>
+            </div>
+            <p class="mt-3 text-gray-600 text-center">In Japan, all lottery winnings are completely tax-free.</p>
+          </div>
+
+          <div class="bg-white rounded-lg shadow-lg p-6">
+            <h3 class="text-3xl font-semibold text-gray-800 mb-3">Types of Lotteries (種類)</h3>
+            <ul class="list-disc list-inside space-y-2 text-gray-700">
+              <li><strong>Jumbo Lottery (ジャンボ宝くじ):</strong> Sold ~5 times/year. Max prize around ¥1 Billion (10億円).</li>
+              <li><strong>Loto (ロト):</strong> Number-selection games (like Loto 6, Loto 7).</li>
+              <li><strong>Scratch-offs (スクラッチ):</strong> Instant win tickets.</li>
+            </ul>
+          </div>
+
+          <div class="bg-white rounded-lg shadow-lg p-6">
+            <h3 class="text-3xl font-semibold text-gray-800 mb-3">Who Buys Them? (購入者)</h3>
+            <p class="text-gray-700 mb-2">A wide range of people, from young to old.</p>
+            <p class="text-gray-700 mb-2">Many buy tickets only during "Jumbo" seasons as a tradition.</p>
+            <p class="text-gray-700">It's often seen as "buying a small dream" (夢を買う).</p>
+          </div>
+
+          <div class="bg-white rounded-lg shadow-lg p-6">
+            <h3 class="text-3xl font-semibold text-gray-800 mb-4 text-center">How Winners Spend Money (使い道)</h3>
+            <p class="text-gray-600 text-center mb-4">Spending in Japan often focuses on stability, savings, and family.</p>
+            <div class="chart-container">
+              <canvas id="japanSpendingChart"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <!-- USA Column --><div class="space-y-6">
+          <h2 class="text-5xl font-bold text-center text-red-600 mb-4">USA (アメリカ)</h2>
+
+          <div class="bg-white rounded-lg shadow-lg p-6">
+            <h3 class="text-3xl font-semibold text-gray-800 mb-3">Key Feature: Tax</h3>
+            <div class="flex items-center justify-center bg-red-50 rounded-lg p-6">
+              <span class="text-8xl mr-4 text-red-600">$</span>
+              <span class="text-5xl font-bold text-red-600">TAXED</span>
+            </div>
+            <p class="mt-3 text-gray-600 text-center">In the USA, large prizes are subject to federal and (often) state taxes.</p>
+          </div>
+
+          <div class="bg-white rounded-lg shadow-lg p-6">
+            <h3 class="text-3xl font-semibold text-gray-800 mb-3">Types of Lotteries (種類)</h3>
+            <ul class="list-disc list-inside space-y-2 text-gray-700">
+              <li><strong>Powerball & Mega Millions:</strong> Famous for *huge* jackpots, sometimes over $2 Billion (20億ドル以上).</li>
+              <li><strong>State Lotteries:</strong> Each state has its own games (e.g., "California Lottery").</li>
+              <li><strong>Scratch-offs (Scratchers):</strong> Very common, available everywhere.</li>
+            </ul>
+          </div>
+
+          <div class="bg-white rounded-lg shadow-lg p-6">
+            <h3 class="text-3xl font-semibold text-gray-800 mb-3">Who Buys Them? (購入者)</h3>
+            <p class="text-gray-700 mb-2">Many different kinds of people.</p>
+            <p class="text-gray-700 mb-2">Sales increase dramatically when the jackpot (prize) becomes very large.</p>
+            <p class="text-gray-700">Some people buy tickets regularly (e.g., every week).</p>
+          </div>
+
+          <div class="bg-white rounded-lg shadow-lg p-6">
+            <h3 class="text-3xl font-semibold text-gray-800 mb-4 text-center">How Winners Spend Money (使い道)</h3>
+            <p class="text-gray-600 text-center mb-4">Spending in the US often includes large purchases, debt payment, and investments.</p>
+            <div class="chart-container">
+              <canvas id="usaSpendingChart"></canvas>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </main>
+
+    <footer class="text-center py-8 mt-8 border-t border-gray-300">
+      <p class="text-gray-600">This infographic is a simplified comparison for educational purposes.</p>
+    </footer>
+
+    <script>
+      document.addEventListener('DOMContentLoaded', function () {
+        const chartTooltipCallback = {
+          plugins: {
+            tooltip: {
+              callbacks: {
+                title: function(tooltipItems) {
+                  const item = tooltipItems[0];
+                  let label = item.chart.data.labels[item.dataIndex];
+                  if (Array.isArray(label)) {
+                    return label.join(' ');
+                  } else {
+                    return label;
+                  }
+                }
+              }
+            }
+          }
+        };
+
+        const japanSpendingData = {
+          labels: ['Savings (貯金)', 'Paying off Loans (ローン返済)', 'Sharing (家族と分ける)', 'Travel (旅行)'],
+          datasets: [{
+            label: 'How Winners Spend in Japan',
+            data: [40, 25, 20, 15],
+            backgroundColor: ['#0d81ec', '#0a65bc', '#5ba6f2', '#aed3f9'],
+            hoverOffset: 4
+          }]
+        };
+
+        const usaSpendingData = {
+          labels: ['New House / Cars (新しい家や車)', 'Paying off Debt (借金返済)', 'Investment (投資)', 'Donations (寄付)'],
+          datasets: [{
+            label: 'How Winners Spend in USA',
+            data: [35, 30, 20, 15],
+            backgroundColor: ['#e53e3e', '#dd6b20', '#f6ad55', '#feb2b2'],
+            hoverOffset: 4
+          }]
+        };
+
+        const chartOptions = {
+          responsive: true,
+          maintainAspectRatio: false,
+          ...chartTooltipCallback,
+          plugins: {
+            ...chartTooltipCallback.plugins,
+            legend: {
+                position: 'bottom',
+            }
+          }
+        };
+
+        const japanCtx = document.getElementById('japanSpendingChart');
+        if(japanCtx) {
+          new Chart(japanCtx, {
+            type: 'doughnut',
+            data: japanSpendingData,
+            options: chartOptions
+          });
+        }
+
+        const usaCtx = document.getElementById('usaSpendingChart');
+        if(usaCtx) {
+          new Chart(usaCtx, {
+            type: 'doughnut',
+            data: usaSpendingData,
+            options: chartOptions
+          });
+        }
+      });
+    </script>
+</body>
+</html>
